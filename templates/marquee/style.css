@@ -1,0 +1,20 @@
+/* Marquee: a full-bleed picture with the name running across it. */
+body{--bg:#f7f1ea;--ink:#1d1714;--card:#fff;--line:rgba(29,23,20,.12);--radius:4px;--deep:#14100e;--on-deep:#f7f1ea}
+h1,h2{font-weight:600}
+header{background:var(--deep);color:var(--on-deep);border:0}
+.hero{color:#fff;overflow:hidden}
+.hero-media{position:absolute;inset:0;z-index:-2;background:#14100e}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,8,6,.55),rgba(10,8,6,.15) 45%,rgba(10,8,6,.8))}
+.hero .wrap{display:flex;justify-content:space-between;align-items:flex-start;min-height:30rem;padding-top:3.5rem}
+.hero-copy{max-width:30rem}
+.hero h1{font-size:clamp(2.2rem,4.5vw,3.4rem)}
+.hero .kicker{color:#fff}
+.hero-side{display:none}
+.hero-word{display:block;font:700 clamp(3.4rem,13vw,11rem)/.95 'Outfit',sans-serif;text-transform:uppercase;text-align:center;letter-spacing:-.03em;padding:1rem .5rem 1.2rem;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.block-gallery{padding:0}
+.block-gallery .wrap{max-width:none;padding:0}
+.block-gallery h2{display:none}
+.block-gallery .gallery{margin:0;gap:0}
+.block-gallery .gallery img{border-radius:0;aspect-ratio:1}
+.block-gallery .gallery img:nth-child(4),.block-gallery .gallery img:nth-child(5){aspect-ratio:3/2}
+@media (max-width:860px){.hero .wrap{min-height:24rem}}

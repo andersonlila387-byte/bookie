@@ -1,0 +1,15 @@
+/* Lotus: full photo header, serif headings, terracotta. */
+body{--bg:#fbf6ef;--ink:#33241c;--card:#fff;--line:rgba(51,36,28,.14);--head:'Cormorant Garamond',Georgia,serif;--radius:6px;--deep:#2a1a12;--on-deep:#fbeee2}
+h1,h2{font-weight:600}
+h1{font-size:clamp(2.8rem,6.5vw,5rem)}
+.hero{color:#fff;padding-bottom:0}
+.hero-media{position:absolute;inset:0;z-index:-2;background:#2a1a12}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(28,15,8,.82),rgba(28,15,8,.3))}
+.hero .wrap{display:flex;flex-direction:column;justify-content:flex-end;min-height:39rem}
+.hero-copy{max-width:36rem;padding:6rem 0 3rem}
+.hero .kicker{color:#f6c8a8}
+.hero-side{border-top:1px solid rgba(255,255,255,.3);padding:1.4rem 0}
+.hero-facts{justify-content:space-between}
+.block-features{background:color-mix(in srgb,var(--ink) 5%,var(--bg))}
+.features article{border:0;text-align:center}
+.services .service strong{color:var(--accent)}

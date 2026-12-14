@@ -1,0 +1,17 @@
+/* Stride: black, a bright accent, very large capitals. */
+body{--bg:#0b0c0a;--ink:#f4f6ee;--card:#15170f;--line:rgba(244,246,238,.14);--radius:4px;--deep:var(--accent);--on-deep:#0b0c0a;--on-accent:#0b0c0a}
+h1,h2,h3{text-transform:uppercase;font-weight:700}
+h1{font-size:clamp(2.6rem,7vw,5.2rem);line-height:.95;letter-spacing:-.02em}
+header{border-color:var(--line)}
+.hero{overflow:hidden}
+.hero .wrap{display:flex;align-items:flex-end;min-height:40rem;padding-top:4rem;padding-bottom:4rem}
+.hero-copy{max-width:40rem}
+.hero-media{position:absolute;inset:0 0 0 30%;z-index:-1;filter:grayscale(1) contrast(1.05)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--bg) 30%,color-mix(in srgb,var(--bg) 25%,transparent)),linear-gradient(0deg,var(--bg),transparent 45%);pointer-events:none}
+.hero-media{z-index:-2}
+.hero-side{display:none}
+.features article{border-top:3px solid var(--accent)}
+.cta .btn{background:#0b0c0a;color:#fff}
+footer{background:#000;color:#f4f6ee}
+.booking-frame{border:0}
+@media (max-width:860px){.hero .wrap{min-height:32rem}.hero-media{inset:0}.hero::before{background:linear-gradient(0deg,#0b0c0a 15%,rgba(11,12,10,.45))}}

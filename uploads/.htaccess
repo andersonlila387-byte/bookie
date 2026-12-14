@@ -1,0 +1,7 @@
+# uploaded files are data only
+<FilesMatch "\.(php|phtml|phar|php\d|cgi|pl|py)$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_php.c>
+  php_flag engine off
+</IfModule>

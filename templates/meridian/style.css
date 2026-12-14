@@ -1,0 +1,23 @@
+/* Meridian: deep colour header, photo in the middle, floating cards. */
+body{--bg:#fdfbfa;--ink:#231815;--card:#fff;--line:rgba(35,24,21,.1);--radius:14px;--deep:#5d2a1e;--on-deep:#fff}
+header{background:var(--deep);color:var(--on-deep);border:0}
+.btn{border-radius:999px}
+header .btn{background:var(--on-deep);color:var(--deep)}
+nav a[aria-current],nav a:hover{color:#ffb59a}
+.hero{background:var(--deep);color:var(--on-deep);padding:2.5rem 0 4rem}
+.hero .wrap{display:grid;gap:2rem;grid-template-columns:1.1fr .9fr;align-items:start}
+.hero h1{font-weight:600;font-size:clamp(2.6rem,5.5vw,4.2rem)}
+.hero .kicker{color:#ffb59a}
+.hero-media{width:min(100% - 2.5rem,44rem);height:22rem;margin:0 auto 0;border-radius:18px;overflow:hidden;position:relative;order:2}
+.hero{display:flex;flex-direction:column;gap:2.5rem}
+.hero .wrap{order:1}
+.hero-facts{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.hero-facts li{border-radius:14px;padding:1.3rem;background:#8a3458}
+.hero-facts li:last-child:nth-child(odd){grid-column:span 2}
+.hero-facts li:nth-child(2){background:#2f6fd6}
+.hero-facts li:nth-child(3){background:#c4552b}
+.hero-facts li:nth-child(4){background:#3d2455}
+.block-features{background:color-mix(in srgb,var(--accent) 10%,var(--bg))}
+.features article{border:0}
+.block-team{background:var(--card)}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero-media{height:14rem;width:calc(100% - 2.5rem)}}

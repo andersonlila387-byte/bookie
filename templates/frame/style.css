@@ -1,0 +1,19 @@
+/* Frame: editorial beige, magazine grid. */
+body{--bg:#efe9df;--ink:#2a241b;--card:#f8f4ec;--line:rgba(42,36,27,.18);--head:'Cormorant Garamond',Georgia,serif;--radius:0;--deep:#2a241b;--on-deep:#efe9df}
+h1,h2{font-weight:500;text-transform:uppercase;letter-spacing:.01em}
+.btn{letter-spacing:.1em;text-transform:uppercase;font-size:.8rem}
+header .wrap{border-bottom:0}
+.brand{letter-spacing:.14em;text-transform:uppercase;font-size:1.1rem}
+.hero{padding:2rem 0 1rem}
+.hero .wrap{display:grid;grid-template-columns:5fr 4fr;gap:2.5rem;align-items:end}
+.hero-copy{order:2;padding-bottom:1rem}
+.hero h1{font-size:clamp(2.6rem,5vw,4.4rem)}
+.hero-media{width:min(100% - 2.5rem,var(--wrap));margin:0 auto 2rem;height:27rem}
+.hero-side{order:1}
+.hero-facts{border-top:1px solid var(--line);padding-top:1.2rem}
+.block+.block{border-top:1px solid var(--line)}
+.gallery{grid-template-columns:repeat(12,1fr)}
+.gallery img{grid-column:span 4;aspect-ratio:3/4}
+.gallery img:nth-child(4){grid-column:span 7;aspect-ratio:4/3}
+.gallery img:nth-child(5){grid-column:span 5;aspect-ratio:4/3}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero-media{height:17rem;width:calc(100% - 2.5rem)}.hero-copy{order:1}.hero-side{order:2}.gallery{grid-template-columns:1fr 1fr}.gallery img{grid-column:span 1}.gallery img:nth-child(4),.gallery img:nth-child(5){grid-column:span 2}}

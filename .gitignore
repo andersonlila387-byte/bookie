@@ -1,0 +1,9 @@
+/config.php
+/config.*.php
+!/config.example.php
+/uploads/*
+!/uploads/.htaccess
+/node_modules/
+/storage/
+/backups/
+*.log

@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* One brand colour everywhere: change --accent here and `brand` in tailwind.config.js */
+:root { --accent: 15 118 110; --side: 15 23 42; }
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition cursor-pointer disabled:opacity-50; }
+  .btn-primary { @apply btn bg-accent text-white hover:brightness-110; }
+  .btn-ghost { @apply btn border border-slate-200 bg-white text-slate-700 hover:bg-slate-50; }
+  .btn-dark { @apply btn bg-slate-900 text-white hover:bg-slate-700; }
+  .btn-danger { @apply btn border border-rose-200 bg-white text-rose-600 hover:bg-rose-50; }
+  .btn-sm { @apply px-3 py-1.5 text-xs; }
+  .card { @apply min-w-0 rounded-lg border border-slate-100 bg-white shadow-sm; }
+  .card-pad { @apply card p-5; }
+  .card-head { @apply flex items-center justify-between gap-3 border-b border-slate-100 px-5 py-4; }
+  .card-title { @apply text-sm font-semibold text-slate-900; }
+  .label { @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500; }
+  .input { @apply w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 disabled:bg-slate-50 disabled:text-slate-400; }
+  .check { @apply h-4 w-4 rounded border-slate-300 accent-current text-accent; }
+  .table { @apply w-full text-left text-sm; }
+  .table th { @apply whitespace-nowrap px-4 py-3 text-[11px] font-semibold uppercase tracking-wide text-slate-500; }
+  .table td { @apply border-t border-slate-100 px-4 py-3 align-top; }
+  .badge { @apply inline-block rounded px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide; }
+  .badge-green { @apply badge bg-emerald-50 text-emerald-700; }
+  .badge-amber { @apply badge bg-amber-50 text-amber-700; }
+  .badge-red { @apply badge bg-rose-50 text-rose-700; }
+  .badge-blue { @apply badge bg-slate-100 text-slate-700; }
+  .badge-gray { @apply badge bg-slate-100 text-slate-600; }
+  .stat-label { @apply text-xs font-medium text-slate-500; }
+  .stat-value { @apply mt-1 text-2xl font-bold text-slate-900; }
+  .empty { @apply px-6 py-12 text-center text-sm text-slate-500; }
+}
+
+/* Sign-in screens are exactly one screen tall, and tighten up on short screens so nothing needs scrolling. */
+.auth-screen { height: 100vh; height: 100dvh; grid-template-rows: minmax(0, 1fr); }
+@media (max-height: 780px) {
+  .auth-screen section .mb-8, .auth-screen section .mb-7 { margin-bottom: 1rem; }
+  .auth-screen section .mt-7 { margin-top: 1rem; }
+  .auth-screen section .mb-6 { margin-bottom: .75rem; }
+  .auth-screen section .mb-4 { margin-bottom: .625rem; }
+  .auth-screen section .label { margin-bottom: .25rem; }
+  .auth-screen section .input { padding-top: .5rem !important; padding-bottom: .5rem !important; }
+  .auth-screen section .btn { padding-top: .625rem; padding-bottom: .625rem; }
+  .auth-screen section .mt-5 { margin-top: .75rem; }
+}
+
+/* three-dot row menus in admin tables */
+.menu-dots { @apply grid h-8 w-8 place-items-center rounded-lg text-slate-500 hover:bg-slate-100; }
+.row-menu { position: fixed; inset: auto; margin: 0; @apply w-48 rounded-xl border border-slate-200 bg-white p-1.5 text-left shadow-xl; }
+.menu-item { @apply block w-full rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-700 hover:bg-slate-100; }
+.menu-item.is-danger { @apply text-rose-600 hover:bg-rose-50; }
+
+/* onboarding: a colour swatch for each booking page design, and tighter rows so each step fits one screen */
+.onboard input[type="radio"] { accent-color: rgb(var(--accent)); }
+.preview { --pv-hero: linear-gradient(120deg,#6b3f17,#2c3a30); }
+.preview[data-theme="local"] { --pv-hero: linear-gradient(135deg,#2b241c,#6d5a43); }
+.preview[data-theme="tech"] { --pv-hero: repeating-linear-gradient(45deg,#13203c 0 14px,#1b2d55 14px 28px); }
+.preview[data-theme="wellness"] { --pv-hero: linear-gradient(160deg,#7f9a88,#c8a98a); }
+.onboard .hours > div > div { padding-top: .25rem; padding-bottom: .25rem; }
+.onboard .hours .input { padding-top: .25rem !important; padding-bottom: .25rem !important; }
+.onboard .input { padding-top: .5rem !important; padding-bottom: .5rem !important; }
+.onboard .label { margin-bottom: .25rem; }
+@media (max-height: 640px) { .onboard .hours .input { padding-top: 0 !important; padding-bottom: 0 !important; } .onboard .hours > div > div { padding-top: .125rem; padding-bottom: .125rem; } .onboard tbody td { padding-top: .2rem; padding-bottom: .2rem; } .onboard tbody .input { padding-top: .25rem !important; padding-bottom: .25rem !important; } }

@@ -1,0 +1,18 @@
+/* Loaded only inside the website editor. */
+[contenteditable]{outline:1px dashed transparent;outline-offset:4px;cursor:text;min-width:2ch;min-height:1em}
+[contenteditable]:hover{outline-color:#38bdf8}
+[contenteditable]:focus{outline:2px solid #0ea5e9}
+[contenteditable]:empty::before{content:attr(data-hint);opacity:.45}
+.btn[contenteditable]{display:inline-block}
+[data-img]{cursor:pointer}
+[data-img]:hover{outline:3px solid #0ea5e9;outline-offset:-3px;filter:brightness(1.08)}
+.brand{cursor:pointer}
+.brand:hover{outline:2px dashed #38bdf8;outline-offset:4px}
+.ed-on{box-shadow:inset 0 0 0 2px #0ea5e9}
+.ed-bar{position:fixed;z-index:50;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:4px;max-width:calc(100vw - 16px);padding:5px;border-radius:10px;background:#0f172a;color:#fff;font:500 12px/1.2 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.ed-bar b{padding:0 8px;font-weight:700}
+.ed-bar button,.ed-bar select,.ed-bar a,.ed-chip{border:0;border-radius:6px;background:#1e293b;color:#fff;font:500 12px/1.2 system-ui,sans-serif;padding:7px 9px;cursor:pointer;text-decoration:none}
+.ed-bar button:hover,.ed-bar a:hover,.ed-chip:hover{background:#0ea5e9}
+.ed-chip{position:fixed;z-index:49;background:#0f172a}
+.ed-bar[hidden],.ed-chip[hidden]{display:none}
+[contenteditable]{white-space:pre-wrap}

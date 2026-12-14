@@ -1,0 +1,42 @@
+Options -Indexes -MultiViews
+RewriteEngine On
+RewriteBase /bookie/
+
+# never serve code libraries, settings, data or tooling
+RewriteRule ^(includes|database|vendor|cron|node_modules|storage|tests)(/|$) - [F,L]
+RewriteRule ^(config\.php|config\.example\.php|db\.php|package(-lock)?\.json|composer\.(json|lock)|tailwind\.config\.js)$ - [F,L]
+RewriteRule \.(md|sql|log|sh|bat)$ - [F,L,NC]
+RewriteRule (^|/)\. - [F,L]
+
+# show addresses without .php: send visitors of page.php to page
+# (only real pages opened directly; posted forms, webhooks and API calls are left alone)
+RewriteCond %{THE_REQUEST} ^(GET|HEAD)\s[^?\s]*\.php[?\s]
+RewriteCond %{REQUEST_URI} !/(webhook|api|integrations)/
+RewriteCond %{REQUEST_URI} !/gate\.php$
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^(.*/)?index\.php$ /bookie/$1 [R=302,L]
+
+RewriteCond %{THE_REQUEST} ^(GET|HEAD)\s[^?\s]*\.php[?\s]
+RewriteCond %{REQUEST_URI} !/(webhook|api|integrations)/
+RewriteCond %{REQUEST_URI} !/gate\.php$
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^(.+)\.php$ /bookie/$1 [R=302,L]
+
+# business websites when no root domain is set
+RewriteRule ^booking/tenant/([a-z0-9-]+)(?:/(.*))?$ booking/store.php?tenant=$1&path=$2 [L,QSA]
+
+# /page runs page.php
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteCond %{REQUEST_URI} !/(db|config)$
+RewriteRule ^([^.]*[^./])$ $1.php [L]
+
+# anything else goes to the gate: the private admin address, or a plain "not found"
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ gate.php [L]
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
